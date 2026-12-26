@@ -1,0 +1,19 @@
+{
+ "name": "lamaan",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "node src/strip.mjs && gltf-transform optimize slim.glb public/car.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify false --palette false --instance false && esbuild src/app.js --bundle --minify --format=esm --outfile=public/app.js",
+  "pictures": "node src/pictures.mjs"
+ },
+ "dependencies": {
+  "@gltf-transform/cli": "4.2.1",
+  "@gltf-transform/core": "4.2.1",
+  "@gltf-transform/extensions": "4.2.1",
+  "@gltf-transform/functions": "4.2.1",
+  "esbuild": "0.25.0",
+  "three": "0.170.0",
+  "three-mesh-bvh": "0.8.3",
+  "playwright-core": "1.50.0"
+ }
+}
