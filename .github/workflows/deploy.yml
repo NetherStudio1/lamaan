@@ -21,7 +21,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: curl -fsSL -o car-src.glb https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb
+      - name: Get the car model
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/KhronosGroup/glTF-Sample-Assets.git /tmp/assets
+          git -C /tmp/assets sparse-checkout set Models/CarConcept/glTF-Binary
+          cp /tmp/assets/Models/CarConcept/glTF-Binary/CarConcept.glb car-src.glb
+          ls -la car-src.glb
+          test $(stat -c %s car-src.glb) -gt 5000000
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npm run pictures
