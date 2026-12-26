@@ -135,5 +135,5 @@ export async function start(api){
  const swp=$('#swirl'),under=()=>{const b=swp.getBoundingClientRect();return b.top<34&&b.bottom>34},covered=()=>{const b=swp.getBoundingClientRect();return b.top<=0&&b.bottom>=innerHeight};
  const theme=()=>{LT=api.light();S.environment=LT?envL:envD;const c=LT?0xe7e6e2:0x040405;S.background.set(c);S.fog.color.set(c);S.fog.near=LT?7:8;S.fog.far=LT?15:17;R.toneMapping=LT?T.NeutralToneMapping:T.ACESFilmicToneMapping;R.toneMappingExposure=LT?1:1.05;R.setClearColor(c);fm.color.set(LT?0xc9c8c4:0x08080a);fm.roughness=LT?.5:.34;fm.metalness=LT?0:.2;fm.envMapIntensity=LT?1.25:.35;fm.opacity=LT?.9:.94;shadow.material.opacity=LT?.55:1;if(bloom)bloom.enabled=!LT;sign();step(performance.now())};
  count();theme();requestAnimationFrame(tick);root.classList.add('live');
- return{pick,brand:sign,theme,toss,I,tint:v=>tintTo=v,rinse:()=>rinse=2.7,redust,_t:{U,K,R,S,rocks,HU,set:c=>cur=c,wipe,lights:()=>{on=1}}};
+ return{pick,brand:sign,theme,toss,I,tint:v=>tintTo=v,rinse:()=>rinse=2.7,redust,_t:{U,sg,K,R,S,rocks,HU,set:c=>cur=c,wipe,lights:()=>{on=1}}};
 }
