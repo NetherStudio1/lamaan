@@ -3,8 +3,9 @@
  "private": true,
  "type": "module",
  "scripts": {
-  "build": "node src/strip.mjs && gltf-transform optimize slim.glb public/car.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify false --palette false --instance false && esbuild src/app.js --bundle --minify --format=esm --outfile=public/app.js",
-  "pictures": "node src/pictures.mjs"
+  "build": "npm run fonts && node src/strip.mjs && gltf-transform optimize slim.glb public/car.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify false --palette false --instance false && esbuild src/app.js --bundle --minify --format=esm --outfile=public/app.js",
+  "pictures": "node src/pictures.mjs",
+  "fonts": "mkdir -p public/fonts && cp node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2 public/fonts/archivo.woff2 && cp node_modules/@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2 public/fonts/alexandria-ar.woff2 && cp node_modules/@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2 public/fonts/alexandria-la.woff2"
  },
  "dependencies": {
   "@gltf-transform/cli": "4.2.1",
@@ -14,6 +15,8 @@
   "esbuild": "0.25.0",
   "three": "0.170.0",
   "three-mesh-bvh": "0.8.3",
-  "playwright-core": "1.50.0"
+  "playwright-core": "1.50.0",
+  "@fontsource-variable/archivo": "6.0.0",
+  "@fontsource-variable/alexandria": "6.0.0"
  }
 }

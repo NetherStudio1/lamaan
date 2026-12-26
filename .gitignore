@@ -2,3 +2,4 @@ node_modules
 *.glb
 public/app.js
 public/img
+public/fonts
