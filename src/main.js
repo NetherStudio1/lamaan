@@ -101,5 +101,5 @@ export async function start(api){
   sand.visible=pmz.opacity>.01;comp?comp.render():R.render(S,cam);api.stage(Math.round(cur));
   if(on>=1&&fr<90){fr++;slow+=dt;if(fr===45&&slow/45>.034){dpr=Math.max(.8,dpr*.66);R.setPixelRatio(dpr);comp&&comp.setPixelRatio(dpr);flip.visible=false;size()}}};
  count();requestAnimationFrame(tick);root.classList.add('live');
- return{pick,tint:v=>tintTo=v,rinse:()=>rinse=2.7,redust,_t:{U,set:c=>cur=c,wipe,lit:()=>on>=1}};
+ return{pick,tint:v=>tintTo=v,rinse:()=>rinse=2.7,redust,_t:{U,set:c=>cur=c,wipe,lights:()=>{on=1}}};
 }
