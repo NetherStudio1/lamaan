@@ -35,6 +35,15 @@ jobs:
           key: img-${{ hashFiles('src/main.js', 'src/strip.mjs', 'src/pictures.mjs', 'src/stills.js') }}
       - if: steps.pics.outputs.cache-hit != 'true'
         run: npm run pictures
+      - id: mail
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/mail
+            public/nether-studio.pdf
+          key: mail-${{ hashFiles('src/mail.mjs', 'src/mail/*') }}
+      - if: steps.mail.outputs.cache-hit != 'true'
+        run: node src/mail.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
