@@ -1,6 +1,6 @@
 const $=i=>document.getElementById(i),root=document.documentElement,qs=new URLSearchParams(location.search),store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-// Everything a shop changes lives here: name, colour, logo picture, WhatsApp number, social links.
-export const BRAND={en:'Lamaan',ar:'لمعان',color:'#ff3826',logo:'',wa:''};
+// Everything a shop changes lives here: name, colour, logo picture, WhatsApp number, links to its own accounts.
+export const BRAND={en:'Lamaan',ar:'لمعان',color:'#ff3826',logo:'',wa:'',social:{ig:'',tt:'',sc:''}};
 export const Z=[['Sedan','سيدان',1],['SUV','جيب',1.25],['Big SUV','جيب كبير',1.45]],V=[['Polish','تلميع',400,5],['Ceramic','سيراميك',1200,18],['PPF, front end','حماية الواجهة',2200,16],['Full wrap','تغليف كامل',4500,36],['Tint','تظليل',600,4],['Interior','تنظيف داخلي',300,4]],
 C=[['#050608','Black','أسود'],['#7a0a10','Red','أحمر'],['#0b2a6b','Blue','أزرق'],['#8d9196','Silver','فضي'],['#3d4427','Olive','زيتي'],['#d9d6cd','Pearl','لؤلؤي']];
 let ar=/(^|[?&])ar\b/.test(location.search)||(!/(^|[?&])en\b/.test(location.search)&&(store.get('lang')||navigator.language||'').startsWith('ar')),img=null;
