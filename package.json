@@ -1,9 +1,11 @@
 {
  "name": "lamaan",
+ "description": "Website samples by Nether Studio: a car care shop at the root and a flower shop in /flowers.",
  "private": true,
  "type": "module",
  "scripts": {
-  "build": "npm run fonts && node src/pages.mjs && node src/strip.mjs && gltf-transform optimize slim.glb public/car.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify false --palette false --instance false && esbuild src/app.js src/page.js --bundle --minify --format=esm --outdir=public",
+  "build": "npm run fonts && node src/pages.mjs && node src/strip.mjs && gltf-transform optimize slim.glb public/car.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify false --palette false --instance false && esbuild src/app.js src/page.js --bundle --minify --format=esm --outdir=public && npm run flowers",
+  "flowers": "mkdir -p public/flowers/fonts && cp src/flowers/index.html public/flowers/ && esbuild src/flowers/app.js --bundle --minify --format=esm --outfile=public/flowers/app.js && F=node_modules/@fontsource-variable && cp $F/el-messiri/files/el-messiri-arabic-wght-normal.woff2 public/flowers/fonts/em-ar.woff2 && cp $F/el-messiri/files/el-messiri-latin-wght-normal.woff2 public/flowers/fonts/em-la.woff2 && cp $F/alexandria/files/alexandria-arabic-wght-normal.woff2 public/flowers/fonts/al-ar.woff2 && cp $F/alexandria/files/alexandria-latin-wght-normal.woff2 public/flowers/fonts/al-la.woff2",
   "pictures": "node src/pictures.mjs",
   "fonts": "mkdir -p public/fonts && cp node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2 public/fonts/archivo.woff2 && cp node_modules/@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2 public/fonts/alexandria-ar.woff2 && cp node_modules/@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2 public/fonts/alexandria-la.woff2"
  },
@@ -18,6 +20,7 @@
   "playwright-core": "1.50.0",
   "@fontsource-variable/archivo": "6.0.0",
   "@fontsource-variable/alexandria": "6.0.0",
+  "@fontsource-variable/el-messiri": "6.0.0",
   "meshoptimizer": "1.2.0"
  }
 }

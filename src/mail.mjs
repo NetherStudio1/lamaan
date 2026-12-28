@@ -16,4 +16,14 @@ p=await at('work.html?en','.seat');await shot(p,'x-m1',72);await p.close();
 p=await at('contact.html?en','.ct');await shot(p,'x-m3',78);await p.close();
 p=await open('mail/banner.html',600,200,2);await p.waitForTimeout(800);await shot(p,'banner',82);await p.close();
 p=await open('mail/profile.html',800,1100,1);await p.waitForTimeout(800);await p.pdf({path:dir+'/nether-studio.pdf',preferCSSPageSize:true,printBackground:true});
-await b.close();sv.close();for(const f of fs.readdirSync(m))if(f!=='banner.jpg')fs.unlinkSync(`${m}/${f}`);
+// the same two files for flower shops
+const still=p=>p.evaluate(()=>{const B=window.__b;for(let i=0;i<70;i++)B.step(1e12,1,true);window.requestAnimationFrame=()=>0;B.spin(.1);B.step(1e12,0)});
+const fl=async(q,w,h,s,go)=>{const p=await open('flowers/?'+q,w,h,s);await p.waitForFunction('window.__b');if(go)await p.evaluate(go);await still(p);await p.waitForTimeout(1200);return p};
+p=await fl('en',1440,900,.75);await shot(p,'x-fhome',82);
+fs.writeFileSync(m+'/x-bouquet.png',Buffer.from(await p.evaluate(()=>{const B=window.__b;B.wrap('#f3c3cf','#ffffff','#b01c3c');const I=(k,c,n)=>Array(n).fill([k,c]);return B.snap([...I('rose','#d81f3a',10),...I('gyp','#ffffff',4),...I('euca','#8fb39a',4)],1000,1000,{spin:.2}).toDataURL('image/png').split(',')[1]}),'base64'));await p.close();
+p=await fl('en',390,800,1.1);await shot(p,'x-f1',80);await p.close();
+p=await fl('ar',390,800,1.1,"document.querySelector('#sets li:nth-child(2) button').click()");await shot(p,'x-f2',80);await p.close();
+p=await fl('en',390,800,1.1);await p.evaluate("document.querySelector('#sets').scrollIntoView({block:'center'})");await p.waitForTimeout(800);await shot(p,'x-f3',80);await p.close();
+p=await open('mail/banner-flowers.html',600,200,2);await p.waitForTimeout(900);await shot(p,'flowers',84);await p.close();
+p=await open('mail/profile-flowers.html',800,1100,1);await p.waitForTimeout(900);await p.pdf({path:dir+'/nether-studio-flowers.pdf',preferCSSPageSize:true,printBackground:true});
+await b.close();sv.close();for(const f of fs.readdirSync(m))if(f!=='banner.jpg'&&f!=='flowers.jpg')fs.unlinkSync(`${m}/${f}`);
