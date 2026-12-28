@@ -27,7 +27,14 @@ jobs:
           test $(stat -c %s car-src.glb) -gt 5000000
       - run: npm install --no-audit --no-fund
       - run: npm run build
-      - run: npm run pictures
+      # the pictures take minutes to draw, so they are only redrawn when the car or its scene changes
+      - id: pics
+        uses: actions/cache@v4
+        with:
+          path: public/img
+          key: img-${{ hashFiles('src/main.js', 'src/strip.mjs', 'src/pictures.mjs', 'src/stills.js') }}
+      - if: steps.pics.outputs.cache-hit != 'true'
+        run: npm run pictures
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
