@@ -1,5 +1,7 @@
 node_modules
 *.glb
+public/*.html
 public/app.js
+public/page.js
 public/img
 public/fonts

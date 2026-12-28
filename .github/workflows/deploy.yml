@@ -23,10 +23,10 @@ jobs:
           node-version: 22
       - name: Get the car model
         run: |
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/KhronosGroup/glTF-Sample-Assets.git /tmp/assets
-          git -C /tmp/assets sparse-checkout set Models/CarConcept/glTF-Binary
-          cp /tmp/assets/Models/CarConcept/glTF-Binary/CarConcept.glb car-src.glb
-          ls -la car-src.glb
+          git clone --filter=blob:none --no-checkout https://github.com/HoanghoDev/3dmodel.git /tmp/m
+          git -C /tmp/m sparse-checkout set --no-cone /model/free_porsche_911_carrera_4s.glb
+          git -C /tmp/m checkout b233b8bbf1fe1ac295ce4dcee6a218c9a3f52a87
+          cp /tmp/m/model/free_porsche_911_carrera_4s.glb car-src.glb
           test $(stat -c %s car-src.glb) -gt 5000000
       - run: npm install --no-audit --no-fund
       - run: npm run build
