@@ -37,4 +37,14 @@ await p.close();
 p=await bb('en&c=b3123e',390,800,1.1);await p.evaluate("document.querySelector('#book').scrollIntoView()");await p.waitForTimeout(700);await shot(p,'x-b3',82);await p.close();
 p=await open('mail/banner-barber.html',600,200,2);await p.waitForTimeout(900);await shot(p,'barber',86);await p.close();
 p=await open('mail/profile-barber.html',800,1100,1);await p.waitForTimeout(900);await p.pdf({path:dir+'/nether-studio-barber.pdf',preferCSSPageSize:true,printBackground:true});
-await b.close();sv.close();for(const f of fs.readdirSync(m))if(!['banner.jpg','flowers.jpg','x-bouquet.png','barber.jpg','x-barber.png'].includes(f))fs.unlinkSync(`${m}/${f}`);
+// and for cake shops
+const set=(p,o,w)=>p.evaluate(([o,w])=>{Object.assign(window.__s,o);if(w){document.querySelector('[data-k=wd]').click();window.__s.word=w;document.querySelector('#msg').value=w}window.__d();window.requestAnimationFrame=()=>0;const B=window.__b;for(let i=0;i<80;i++)B.step(900,1,1);B.spin(.12);B.step(900,0)},[o,w]);
+const ck=async(q,w,h,s,o={},t='')=>{const p=await open('cakes/?'+q,w,h,s);await p.waitForFunction('window.__b');await p.waitForTimeout(1200);await set(p,o,t);await p.waitForTimeout(1200);return p};
+p=await ck('en',1440,900,.75,{candles:5},'Happy birthday, Noor');await shot(p,'x-chome',84);
+fs.writeFileSync(m+'/x-cake.png',Buffer.from(await p.evaluate(()=>window.__b.snap({size:0,cream:'#ff9fb9',pipe:'#ffffff',drip:1,dripC:'#4b2316',in:['#f3d9a4','#fff4e6'],top:{kiss:1,berry:1},candles:3,word:'',ink:'#fff'},1000,1000,{spin:.12,z:8.6}).toDataURL('image/png').split(',')[1]),'base64'));await p.close();
+p=await ck('en&c=b3354f',390,800,1.1,{size:1,fr:5,fl:1,top:{kiss:1,choc:1}});await shot(p,'x-c1',82);await p.close();
+p=await ck('ar&c=1f6b57',390,800,1.1,{fr:2,dr:2,top:{kiss:1,spr:1},candles:5},'مبروك يا سارة');await shot(p,'x-c2',82);await p.close();
+p=await ck('en&c=b3354f',390,800,1.1);await p.evaluate("document.querySelector('#pre').scrollIntoView()");await p.waitForTimeout(700);await shot(p,'x-c3',82);await p.close();
+p=await open('mail/banner-cakes.html',600,200,2);await p.waitForTimeout(900);await shot(p,'cakes',88);await p.close();
+p=await open('mail/profile-cakes.html',800,1100,1);await p.waitForTimeout(900);await p.pdf({path:dir+'/nether-studio-cakes.pdf',preferCSSPageSize:true,printBackground:true});
+await b.close();sv.close();for(const f of fs.readdirSync(m))if(!['banner.jpg','flowers.jpg','x-bouquet.png','barber.jpg','x-barber.png','cakes.jpg','x-cake.png'].includes(f))fs.unlinkSync(`${m}/${f}`);
