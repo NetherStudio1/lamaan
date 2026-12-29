@@ -42,7 +42,8 @@ jobs:
             public/mail
             public/nether-studio.pdf
             public/nether-studio-flowers.pdf
-          key: mail-${{ hashFiles('src/mail.mjs', 'src/mail/*', 'src/flowers/*') }}
+            public/nether-studio-barber.pdf
+          key: mail-${{ hashFiles('src/mail.mjs', 'src/mail/*', 'src/flowers/*', 'src/barber/*') }}
       - if: steps.mail.outputs.cache-hit != 'true'
         run: node src/mail.mjs
       - uses: actions/upload-pages-artifact@v3

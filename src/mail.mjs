@@ -26,4 +26,15 @@ p=await fl('ar',390,800,1.1,"document.querySelector('#sets li:nth-child(2) butto
 p=await fl('en',390,800,1.1);await p.evaluate("document.querySelector('#sets').scrollIntoView({block:'center'})");await p.waitForTimeout(800);await shot(p,'x-f3',80);await p.close();
 p=await open('mail/banner-flowers.html',600,200,2);await p.waitForTimeout(900);await shot(p,'flowers',84);await p.close();
 p=await open('mail/profile-flowers.html',800,1100,1);await p.waitForTimeout(900);await p.pdf({path:dir+'/nether-studio-flowers.pdf',preferCSSPageSize:true,printBackground:true});
-await b.close();sv.close();for(const f of fs.readdirSync(m))if(!['banner.jpg','flowers.jpg','x-bouquet.png'].includes(f))fs.unlinkSync(`${m}/${f}`);
+// and for barbershops
+const cut=p=>p.evaluate(()=>{window.__stop();window.requestAnimationFrame=()=>0;const B=window.__b,b=document.querySelector('#c').getBoundingClientRect(),w=Math.min(b.width,b.height*.86);B.guard(1);for(let j=0;j<3;j++)for(let k=0;k<1;k+=.05){const h=B.hit(b.left+b.width/2-w*(.2-.05*j),b.top+b.height*(.42-.27*k));if(h){B.hold(h);B.cut(h.l)}}B.step(0);B.step(6,true);B.step(0)});
+const bb=async(q,w,h,s)=>{const p=await open('barber/?'+q,w,h,s);await p.waitForFunction('window.__b');await cut(p);await p.waitForTimeout(1200);return p};
+p=await bb('en',1440,900,.75);await shot(p,'x-bhome',84);
+fs.writeFileSync(m+'/x-barber.png',Buffer.from(await p.evaluate(()=>window.__b.snap('fade',1000,1000,{yaw:.95,z:7.6,y:-.2}).toDataURL('image/png').split(',')[1]),'base64'));await p.close();
+p=await bb('en&c=e0a526',390,800,1.1);await shot(p,'x-b1',82);await p.close();
+p=await bb('ar&c=8fb4c0',390,800,1.1);await shot(p,'x-b2',82);
+await p.close();
+p=await bb('en&c=b3123e',390,800,1.1);await p.evaluate("document.querySelector('#book').scrollIntoView()");await p.waitForTimeout(700);await shot(p,'x-b3',82);await p.close();
+p=await open('mail/banner-barber.html',600,200,2);await p.waitForTimeout(900);await shot(p,'barber',86);await p.close();
+p=await open('mail/profile-barber.html',800,1100,1);await p.waitForTimeout(900);await p.pdf({path:dir+'/nether-studio-barber.pdf',preferCSSPageSize:true,printBackground:true});
+await b.close();sv.close();for(const f of fs.readdirSync(m))if(!['banner.jpg','flowers.jpg','x-bouquet.png','barber.jpg','x-barber.png'].includes(f))fs.unlinkSync(`${m}/${f}`);

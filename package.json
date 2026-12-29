@@ -1,11 +1,12 @@
 {
  "name": "lamaan",
- "description": "Website samples by Nether Studio: a car care shop at the root and a flower shop in /flowers.",
+ "description": "Website samples by Nether Studio: a car care shop at the root, a flower shop in /flowers and a barbershop in /barber.",
  "private": true,
  "type": "module",
  "scripts": {
-  "build": "npm run fonts && node src/pages.mjs && node src/strip.mjs && gltf-transform optimize slim.glb public/car.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify false --palette false --instance false && esbuild src/app.js src/page.js --bundle --minify --format=esm --outdir=public && npm run flowers",
+  "build": "npm run fonts && node src/pages.mjs && node src/strip.mjs && gltf-transform optimize slim.glb public/car.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify false --palette false --instance false && esbuild src/app.js src/page.js --bundle --minify --format=esm --outdir=public && npm run flowers && npm run barber",
   "flowers": "mkdir -p public/flowers/fonts && cp src/flowers/index.html public/flowers/ && esbuild src/flowers/app.js --bundle --minify --format=esm --outfile=public/flowers/app.js && F=node_modules/@fontsource-variable && cp $F/el-messiri/files/el-messiri-arabic-wght-normal.woff2 public/flowers/fonts/em-ar.woff2 && cp $F/el-messiri/files/el-messiri-latin-wght-normal.woff2 public/flowers/fonts/em-la.woff2 && cp $F/alexandria/files/alexandria-arabic-wght-normal.woff2 public/flowers/fonts/al-ar.woff2 && cp $F/alexandria/files/alexandria-latin-wght-normal.woff2 public/flowers/fonts/al-la.woff2",
+  "barber": "mkdir -p public/barber/fonts && cp src/barber/index.html public/barber/ && esbuild src/barber/app.js --bundle --minify --format=esm --outfile=public/barber/app.js && cp public/fonts/archivo.woff2 public/fonts/alexandria-ar.woff2 public/barber/fonts/",
   "pictures": "node src/pictures.mjs",
   "fonts": "mkdir -p public/fonts && cp node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2 public/fonts/archivo.woff2 && cp node_modules/@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2 public/fonts/alexandria-ar.woff2 && cp node_modules/@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2 public/fonts/alexandria-la.woff2"
  },
