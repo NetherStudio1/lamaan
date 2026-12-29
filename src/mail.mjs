@@ -26,4 +26,4 @@ p=await fl('ar',390,800,1.1,"document.querySelector('#sets li:nth-child(2) butto
 p=await fl('en',390,800,1.1);await p.evaluate("document.querySelector('#sets').scrollIntoView({block:'center'})");await p.waitForTimeout(800);await shot(p,'x-f3',80);await p.close();
 p=await open('mail/banner-flowers.html',600,200,2);await p.waitForTimeout(900);await shot(p,'flowers',84);await p.close();
 p=await open('mail/profile-flowers.html',800,1100,1);await p.waitForTimeout(900);await p.pdf({path:dir+'/nether-studio-flowers.pdf',preferCSSPageSize:true,printBackground:true});
-await b.close();sv.close();for(const f of fs.readdirSync(m))if(f!=='banner.jpg'&&f!=='flowers.jpg')fs.unlinkSync(`${m}/${f}`);
+await b.close();sv.close();for(const f of fs.readdirSync(m))if(!['banner.jpg','flowers.jpg','x-bouquet.png'].includes(f))fs.unlinkSync(`${m}/${f}`);
